@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ноосфера 2026</title>
+<meta name="description" content="Дизайн-концепт нового интерфейса сайта банка «Ноосфера»: вклады с калькулятором, показатели отчётности и офисы по меридианам. Не официальный сайт банка.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Ноосфера 2026">
+<meta property="og:description" content="Дизайн-концепт нового интерфейса сайта банка «Ноосфера»: вклады с калькулятором, показатели отчётности и офисы по меридианам. Не официальный сайт банка.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><circle cx='20' cy='20' r='17' fill='none' stroke='%23363584' stroke-width='2'/><ellipse cx='20' cy='20' rx='7' ry='17' fill='none' stroke='%23363584' stroke-width='1.4'/><path d='M3 20h34' stroke='%23363584' stroke-width='1.4'/><circle cx='20' cy='20' r='3' fill='%2396661F'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+</head>
+<body>
+<style>
+:root{
+  --ground:#F3F2F7; --surface:#FFFFFF; --surface-2:#EBEAF3; --surface-3:#E1DFEE;
+  --line:#DAD8E7; --line-strong:#C3C0DA;
+  --ink:#17163A; --ink-2:#4B4977; --ink-3:#6F6D96;
+  --accent:#363584; --accent-strong:#363584; --accent-soft:#E4E3F3; --on-accent:#FFFFFF;
+  --brass:#96661F; --brass-soft:#F2E7D2;
+  --good:#1E7A5B; --warn:#A9601C; --bad:#A33A3A;
+  --shadow:0 1px 2px rgba(23,22,58,.06), 0 8px 24px -12px rgba(23,22,58,.18);
+  --radius:14px; --radius-sm:9px;
+  --maxw:1180px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --surface-3:#252558;
+    --line:#2C2C62; --line-strong:#3C3C7C;
+    --ink:#E9E8F6; --ink-2:#AFADD2; --ink-3:#8E8CB6;
+    --accent:#9A98F0; --accent-strong:#4F4DC4; --accent-soft:#22214F; --on-accent:#FFFFFF;
+    --brass:#D9A94E; --brass-soft:#2A2338;
+    --good:#4CBF95; --warn:#D79A4A; --bad:#D97878;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 32px -16px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0E0E24; --surface:#16163A; --surface-2:#1D1D47; --surface-3:#252558;
+  --line:#2C2C62; --line-strong:#3C3C7C;
+  --ink:#E9E8F6; --ink-2:#AFADD2; --ink-3:#8E8CB6;
+  --accent:#9A98F0; --accent-strong:#4F4DC4; --accent-soft:#22214F; --on-accent:#FFFFFF;
+  --brass:#D9A94E; --brass-soft:#2A2338;
+  --good:#4CBF95; --warn:#D79A4A; --bad:#D97878;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 32px -16px rgba(0,0,0,.7);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:"Golos Text","Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:Literata,Georgia,serif; font-weight:600; text-wrap:balance; margin:0; letter-spacing:-.01em}
+h1{font-size:clamp(2.1rem,4.6vw,3.4rem); line-height:1.08}
+h2{font-size:clamp(1.5rem,2.6vw,2.1rem); line-height:1.16}
+h3{font-size:1.15rem; line-height:1.3}
+p{margin:0}
+a{color:inherit}
+button,input,select{font:inherit; color:inherit}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3)}
+.num{font-family:Literata,Georgia,serif; font-variant-numeric:tabular-nums; letter-spacing:-.02em}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+.stack{display:flex; flex-direction:column}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
+
+/* ---------- concept ribbon ---------- */
+.ribbon{
+  background:var(--accent-soft); color:var(--ink-2); border-bottom:1px solid var(--line);
+  font-size:.78rem; letter-spacing:.02em;
+}
+.ribbon .wrap{display:flex; gap:10px; align-items:center; padding-block:7px; flex-wrap:wrap}
+.ribbon b{color:var(--ink); font-weight:600}
+
+/* ---------- header ---------- */
+header.site{position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--ground) 88%, transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
+.bar{display:flex; align-items:center; gap:28px; padding-block:14px}
+.brand{display:flex; align-items:center; gap:11px; text-decoration:none; flex:0 0 auto}
+.brand svg{display:block; width:34px; height:34px}
+.brand .wm{display:flex; flex-direction:column; line-height:1.05}
+.brand .wm b{font-family:Literata,serif; font-size:1.06rem; letter-spacing:.16em; font-weight:600}
+.brand .wm span{font-size:.63rem; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3); font-family:"IBM Plex Mono",monospace}
+nav.main{display:flex; gap:4px; margin-left:auto; flex-wrap:wrap}
+nav.main a{
+  text-decoration:none; padding:8px 13px; border-radius:99px; font-size:.94rem; color:var(--ink-2);
+  border:1px solid transparent; transition:background .15s,color .15s,border-color .15s;
+}
+nav.main a:hover{color:var(--ink); background:var(--surface-2)}
+nav.main a.active{color:var(--accent); background:var(--accent-soft); border-color:color-mix(in srgb, var(--accent) 22%, transparent)}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; cursor:pointer;
+  padding:11px 20px; border-radius:99px; font-weight:600; font-size:.94rem; border:1px solid transparent; transition:.15s;
+}
+.btn-primary{background:var(--accent-strong); color:var(--on-accent)}
+.btn-primary:hover{filter:brightness(1.1)}
+.btn-ghost{border-color:var(--line-strong); color:var(--ink); background:var(--surface)}
+.btn-ghost:hover{border-color:var(--accent); color:var(--accent)}
+.btn-sm{padding:8px 15px; font-size:.87rem}
+
+/* ---------- hero ---------- */
+.hero{position:relative; overflow:hidden; border-bottom:1px solid var(--line)}
+.hero canvas{position:absolute; inset:0; width:100%; height:100%; opacity:.85; pointer-events:none}
+.hero .wrap{position:relative; padding-block:clamp(48px,7vw,86px)}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:48px; align-items:end}
+.hero p.lead{font-size:1.08rem; color:var(--ink-2); max-width:58ch; margin-top:20px}
+.hero .cta{display:flex; gap:12px; margin-top:30px; flex-wrap:wrap}
+.trust{display:flex; flex-direction:column; gap:14px; padding-left:22px; border-left:1px solid var(--line)}
+.trust div{display:flex; flex-direction:column; gap:2px}
+.trust b{font-family:Literata,serif; font-size:1.5rem; font-weight:600; font-variant-numeric:tabular-nums}
+.trust span{font-size:.85rem; color:var(--ink-3)}
+
+/* ---------- sections ---------- */
+section.band{padding-block:clamp(44px,5.5vw,76px); border-bottom:1px solid var(--line)}
+section.band.tint{background:var(--surface-2)}
+.sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:30px; flex-wrap:wrap}
+.sec-head p{color:var(--ink-2); max-width:60ch; margin-top:8px}
+
+/* ---------- cards ---------- */
+.cards{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+.card{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px;
+  display:flex; flex-direction:column; gap:12px; box-shadow:var(--shadow); position:relative;
+}
+.card h3{font-size:1.22rem}
+.card .rate{font-family:Literata,serif; font-size:2.6rem; line-height:1; font-variant-numeric:tabular-nums; color:var(--brass); letter-spacing:-.03em}
+.card .rate small{font-size:.9rem; color:var(--ink-3); font-family:"Golos Text",sans-serif; letter-spacing:0; margin-left:2px}
+.card ul{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:7px; color:var(--ink-2); font-size:.92rem}
+.card ul li{display:flex; gap:9px; align-items:baseline}
+.card ul li::before{content:""; width:5px; height:5px; border-radius:99px; background:var(--accent); flex:0 0 auto; transform:translateY(-2px)}
+.card .foot{margin-top:auto; padding-top:6px}
+.tag{display:inline-flex; align-items:center; gap:6px; align-self:flex-start; font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.09em; text-transform:uppercase; padding:4px 9px; border-radius:99px; background:var(--brass-soft); color:var(--brass)}
+.tag.alt{background:var(--accent-soft); color:var(--accent)}
+
+/* ---------- calculator ---------- */
+.calc{display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,.7fr); gap:0; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow)}
+.calc-controls{padding:28px; display:flex; flex-direction:column; gap:22px}
+.field{display:flex; flex-direction:column; gap:9px}
+.field label{font-size:.85rem; color:var(--ink-2)}
+.chips{display:flex; gap:8px; flex-wrap:wrap}
+.chip{padding:8px 14px; border-radius:99px; border:1px solid var(--line-strong); background:transparent; cursor:pointer; font-size:.9rem; transition:.15s}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent-strong); color:var(--on-accent); border-color:var(--accent-strong)}
+.sum-row{display:flex; align-items:baseline; gap:10px}
+.sum-row output{font-family:Literata,serif; font-size:2rem; font-variant-numeric:tabular-nums; letter-spacing:-.02em}
+input[type=range]{width:100%; accent-color:var(--accent-strong)}
+.scale{display:flex; justify-content:space-between; font-size:.75rem; color:var(--ink-3)}
+.calc-result{padding:28px; background:var(--accent-strong); color:#fff; display:flex; flex-direction:column; gap:18px}
+.calc-result .eyebrow{color:rgba(255,255,255,.62)}
+.calc-result .big{font-family:Literata,serif; font-size:2.7rem; line-height:1; font-variant-numeric:tabular-nums; letter-spacing:-.03em}
+.calc-result .rows{display:flex; flex-direction:column; gap:9px; border-top:1px solid rgba(255,255,255,.22); padding-top:16px; font-size:.92rem}
+.calc-result .rows div{display:flex; justify-content:space-between; gap:14px}
+.calc-result .rows span:last-child{font-variant-numeric:tabular-nums}
+.insure{font-size:.83rem; padding:11px 13px; border-radius:var(--radius-sm); background:rgba(255,255,255,.13); display:flex; gap:9px; align-items:flex-start; line-height:1.4}
+.insure.over{background:rgba(255,255,255,.22)}
+
+/* ---------- figures ---------- */
+.figs{display:grid; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.fig{background:var(--surface); padding:22px}
+.fig b{display:block; font-family:Literata,serif; font-size:2rem; font-variant-numeric:tabular-nums; letter-spacing:-.02em; margin-bottom:3px}
+.fig span{font-size:.87rem; color:var(--ink-2)}
+.fig i{font-style:normal; font-size:.8rem; display:block; margin-top:6px; color:var(--good); font-family:"IBM Plex Mono",monospace}
+.fig i.flat{color:var(--ink-3)}
+.gauges{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin-top:22px}
+.gauge{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-sm); padding:17px 19px}
+.gauge .top{display:flex; justify-content:space-between; align-items:baseline; gap:10px}
+.gauge .top b{font-family:Literata,serif; font-size:1.35rem; font-variant-numeric:tabular-nums}
+.gauge .top span{font-size:.86rem; color:var(--ink-2)}
+.track{height:7px; border-radius:99px; background:var(--surface-3); margin-top:11px; position:relative; overflow:hidden}
+.track i{position:absolute; inset:0 auto 0 0; border-radius:99px; background:var(--good)}
+.gauge small{display:block; margin-top:7px; font-size:.76rem; color:var(--ink-3); font-family:"IBM Plex Mono",monospace}
+
+/* ---------- meridian offices ---------- */
+.meridian{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:28px 26px 20px; overflow-x:auto; box-shadow:var(--shadow)}
+.mer-inner{min-width:660px}
+.mer-line{position:relative; height:118px; margin-top:20px}
+.mer-line::before{content:""; position:absolute; left:0; right:0; top:59px; height:1px; background:var(--line-strong)}
+.pin{position:absolute; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:5px; text-align:center}
+.pin.down{top:54px}
+.pin.up{bottom:54px; flex-direction:column-reverse}
+.pin .dot{width:11px; height:11px; border-radius:99px; background:var(--accent-strong); box-shadow:0 0 0 4px var(--surface)}
+.pin .dot.head{background:var(--brass)}
+.pin .city{font-size:.86rem; font-weight:500; white-space:nowrap}
+.pin .tz{font-family:"IBM Plex Mono",monospace; font-size:.68rem; color:var(--ink-3)}
+.mer-scale{display:flex; justify-content:space-between; font-family:"IBM Plex Mono",monospace; font-size:.7rem; color:var(--ink-3); border-top:1px solid var(--line); padding-top:8px; margin-top:6px}
+.offices{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); margin-top:24px}
+.office{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-sm); padding:20px; display:flex; flex-direction:column; gap:7px}
+.office .city{font-family:Literata,serif; font-size:1.1rem; font-weight:600}
+.office .addr{font-size:.88rem; color:var(--ink-2)}
+.office .meta{font-size:.83rem; color:var(--ink-3); font-family:"IBM Plex Mono",monospace}
+.office a{color:var(--accent); text-decoration:none; font-size:.88rem}
+.office a:hover{text-decoration:underline}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; min-width:640px; font-size:.93rem}
+th,td{padding:13px 16px; text-align:left; border-bottom:1px solid var(--line)}
+thead th{font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3); font-weight:400; background:var(--surface-2)}
+tbody tr:last-child td{border-bottom:none}
+td.n{font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap}
+td.rate{font-family:Literata,serif; font-size:1.1rem; color:var(--brass); font-variant-numeric:tabular-nums; white-space:nowrap}
+
+/* ---------- misc ---------- */
+.split{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px}
+.note{font-size:.83rem; color:var(--ink-3); margin-top:14px}
+.note a{color:var(--accent)}
+.linklist{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:2px 26px}
+.linklist a{display:block; padding:9px 0; border-bottom:1px solid var(--line); text-decoration:none; color:var(--ink-2); font-size:.92rem; transition:.15s}
+.linklist a:hover{color:var(--accent); padding-left:5px}
+form.lead-form{display:flex; flex-direction:column; gap:13px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow)}
+form.lead-form input,form.lead-form select{padding:11px 14px; border-radius:var(--radius-sm); border:1px solid var(--line-strong); background:var(--ground)}
+form.lead-form .ok{font-size:.88rem; color:var(--good)}
+footer.site{padding-block:44px; background:var(--surface-2)}
+.foot-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:28px}
+.foot-grid h4{font-size:.78rem; font-family:"IBM Plex Mono",monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); font-weight:400; margin-bottom:11px}
+.foot-grid a{display:block; text-decoration:none; color:var(--ink-2); font-size:.9rem; padding:4px 0}
+.foot-grid a:hover{color:var(--accent)}
+.foot-bottom{margin-top:34px; padding-top:20px; border-top:1px solid var(--line); font-size:.82rem; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+.page{display:none}
+.page.on{display:block}
+
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .trust{flex-direction:row; flex-wrap:wrap; gap:26px; border-left:none; padding-left:0; border-top:1px solid var(--line); padding-top:20px}
+  .calc{grid-template-columns:1fr}
+  nav.main{order:3; width:100%; margin-left:0; overflow-x:auto; padding-bottom:2px}
+  .bar{flex-wrap:wrap; gap:12px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important}}
+</style>
+
+<div class="ribbon"><div class="wrap">
+  <b>Дизайн-концепт</b><span>— предложение по новому интерфейсу. Не является официальным сайтом АКБ «НООСФЕРА» (АО); формы и вход в интернет-банк не работают.</span>
+</div></div>
+
+<header class="site"><div class="wrap bar">
+  <a class="brand" href="#home">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1.6" style="color:var(--accent)"/>
+      <ellipse cx="20" cy="20" rx="7" ry="17" fill="none" stroke="currentColor" stroke-width="1.1" style="color:var(--accent)" opacity=".7"/>
+      <ellipse cx="20" cy="20" rx="14.5" ry="17" fill="none" stroke="currentColor" stroke-width="1.1" style="color:var(--accent)" opacity=".4"/>
+      <path d="M3 20h34M6 11h28M6 29h28" stroke="currentColor" stroke-width="1.1" style="color:var(--accent)" opacity=".55"/>
+      <circle cx="20" cy="20" r="2.6" fill="var(--brass)"/>
+    </svg>
+    <span class="wm"><b>НООСФЕРА</b><span>банк с 1994 года</span></span>
+  </a>
+  <nav class="main">
+    <a href="#home" data-nav="home">Главная</a>
+    <a href="#deposits" data-nav="deposits">Вклады</a>
+    <a href="#business" data-nav="business">Бизнесу</a>
+    <a href="#about" data-nav="about">О банке</a>
+    <a href="#offices" data-nav="offices">Офисы</a>
+  </nav>
+  <button class="btn btn-ghost btn-sm" id="ibBtn" type="button">Интернет-банк</button>
+</div></header>
+
+<!-- ================= HOME ================= -->
+<main id="home" class="page on">
+  <div class="hero">
+    <canvas id="sphere" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Универсальная лицензия Банка России № 2650</p>
+          <h1 style="margin-top:14px">Добрая классика<br>банковского обслуживания</h1>
+          <p class="lead">Небольшой банк, который знает своих клиентов по имени: вклады до 13,65% годовых, расчёты и гарантии для бизнеса, сопровождение сделок с недвижимостью. Шесть офисов в четырёх часовых поясах — от Санкт-Петербурга до Горно-Алтайска.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#deposits">Подобрать вклад</a>
+            <a class="btn btn-ghost" href="#business">Счёт для бизнеса</a>
+          </div>
+        </div>
+        <div class="trust">
+          <div><b>32 года</b><span>работы с 1994 года</span></div>
+          <div><b>9,45 млрд ₽</b><span>активов на 01.07.2026</span></div>
+          <div><b>№ 849</b><span>в системе страхования вкладов</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Частным клиентам</p>
+          <h2 style="margin-top:8px">Вклады с фиксированной ставкой</h2>
+          <p>Все вклады застрахованы государством. Открытие — в любом дополнительном офисе банка.</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="#deposits">Все пять вкладов</a>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <span class="tag">Только Сибирь</span>
+          <h3>«Сибирский процент»</h3>
+          <div class="rate">13,65<small>% годовых</small></div>
+          <ul><li>от 50 000 ₽</li><li>91 или 181 день</li><li>проценты в конце срока</li></ul>
+          <div class="foot"><a class="btn btn-primary btn-sm" href="#deposits">Условия</a></div>
+        </div>
+        <div class="card">
+          <span class="tag alt">Гибкий</span>
+          <h3>«Сфера комфорта»</h3>
+          <div class="rate">13,5<small>% годовых</small></div>
+          <ul><li>от 50 000 ₽</li><li>до 36 месяцев</li><li>льготное расторжение</li></ul>
+          <div class="foot"><a class="btn btn-primary btn-sm" href="#deposits">Условия</a></div>
+        </div>
+        <div class="card">
+          <span class="tag alt">Классика</span>
+          <h3>«Классический»</h3>
+          <div class="rate">13,35<small>% годовых</small></div>
+          <ul><li>от 50 000 ₽</li><li>от 1 до 36 месяцев</li><li>проценты в конце срока</li></ul>
+          <div class="foot"><a class="btn btn-primary btn-sm" href="#deposits">Условия</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Калькулятор</p>
+          <h2 style="margin-top:8px">Сколько принесёт вклад</h2>
+          <p>Расчёт по максимальной ставке продукта, простые проценты, выплата в конце срока. Итоговая ставка зависит от суммы и срока и фиксируется в договоре.</p>
+        </div>
+      </div>
+      <div class="calc">
+        <div class="calc-controls">
+          <div class="field">
+            <label>Вклад</label>
+            <div class="chips" id="prodChips"></div>
+          </div>
+          <div class="field">
+            <label>Срок</label>
+            <div class="chips" id="termChips"></div>
+          </div>
+          <div class="field">
+            <label for="amount">Сумма</label>
+            <div class="sum-row"><output id="amountOut">500 000</output><span style="color:var(--ink-3)">₽</span></div>
+            <input type="range" id="amount" min="50000" max="5000000" step="10000" value="500000">
+            <div class="scale"><span>50 000 ₽</span><span>5 000 000 ₽</span></div>
+          </div>
+        </div>
+        <div class="calc-result">
+          <div>
+            <p class="eyebrow">Доход за срок</p>
+            <div class="big" id="income">— ₽</div>
+          </div>
+          <div class="rows">
+            <div><span>Ставка</span><span id="rOut">—</span></div>
+            <div><span>Срок</span><span id="tOut">—</span></div>
+            <div><span>Сумма к выдаче</span><span id="totalOut">—</span></div>
+          </div>
+          <div class="insure" id="insure"></div>
+        </div>
+      </div>
+      <p class="note">Ставки указаны по данным банка. Вклады застрахованы АСВ на сумму до 1,4 млн ₽ по всем счетам одного вкладчика в банке.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Бизнесу</p>
+          <h2 style="margin-top:8px">Расчёты, гарантии, ВЭД</h2>
+          <p>Банк работает с юридическими лицами и ИП: от открытия счёта до гарантий по 44-ФЗ и 223-ФЗ.</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="#business">Подробно для бизнеса</a>
+      </div>
+      <div class="cards">
+        <div class="card"><h3>Расчётный счёт</h3><ul><li>открытие счёта в рублях</li><li>заверение документов в офисе</li><li>подключение «Интернет-банка»</li></ul></div>
+        <div class="card"><h3>Банковские гарантии</h3><ul><li>участие в тендерах</li><li>исполнение контракта и возврат аванса</li><li>44-ФЗ и 223-ФЗ</li></ul></div>
+        <div class="card"><h3>Валютный контроль</h3><ul><li>сопровождение контрактов ВЭД</li><li>конверсионные операции</li><li>консультации по 173-ФЗ</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Отчётность на 01.07.2026</p>
+          <h2 style="margin-top:8px">Банк в цифрах</h2>
+          <p>Показатели публикуемых форм 0409806, 0409807 и 0409813. Обновляются ежеквартально.</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="#about">Раскрытие информации</a>
+      </div>
+      <div class="figs">
+        <div class="fig"><b>9,45 млрд ₽</b><span>активы</span><i>+13,9% с начала года</i></div>
+        <div class="fig"><b>7,58 млрд ₽</b><span>кредитный портфель</span><i>+15,0%</i></div>
+        <div class="fig"><b>1,42 млрд ₽</b><span>собственные средства</span><i class="flat">капитал по ф. 0409813</i></div>
+        <div class="fig"><b>94,0 млн ₽</b><span>прибыль за 1-е полугодие</span><i>+29,4% год к году</i></div>
+      </div>
+      <div class="gauges" id="gauges"></div>
+      <p class="note">Источник: публикуемая отчётность АКБ «НООСФЕРА» (АО) на 01.07.2026, опубликована 11.08.2026.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">География</p>
+          <h2 style="margin-top:8px">Офисы по меридианам</h2>
+          <p>Офисы банка расположены на карте по долготе — от 30° в Санкт-Петербурге до 86° в Горно-Алтайске. Когда в Москве открывается касса, в Горно-Алтайске рабочий день уже в разгаре.</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="#offices">Адреса и телефоны</a>
+      </div>
+      <div class="meridian"><div class="mer-inner">
+        <p class="eyebrow">Восточная долгота</p>
+        <div class="mer-line" id="merLine"></div>
+        <div class="mer-scale"><span>30° в.д.</span><span>45°</span><span>60°</span><span>75°</span><span>86° в.д.</span></div>
+      </div></div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= DEPOSITS ================= -->
+<main id="deposits" class="page">
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">Частным клиентам</p>
+      <h1 style="margin-top:12px">Вклады</h1>
+      <p class="lead" style="margin-top:16px; color:var(--ink-2); max-width:62ch">АКБ «НООСФЕРА» (АО) — участник системы обязательного страхования вкладов с 11.08.2005 (№ 849). Средства на счетах застрахованы государством на сумму до 1,4 млн ₽.</p>
+      <div class="tablewrap" style="margin-top:30px">
+        <table>
+          <thead><tr><th>Вклад</th><th>Ставка</th><th>Сумма</th><th>Срок</th><th>Особенности</th></tr></thead>
+          <tbody>
+            <tr><td><b>«Сибирский процент»</b><br><span style="color:var(--ink-3); font-size:.85rem">офисы в Горно-Алтайске и Новосибирске</span></td><td class="rate">до 13,65%</td><td class="n">от 50 000 ₽</td><td>91 или 181 день</td><td>проценты в конце срока</td></tr>
+            <tr><td><b>«Сфера комфорта»</b></td><td class="rate">до 13,50%</td><td class="n">от 50 000 ₽</td><td>до 36 месяцев</td><td>льготное расторжение</td></tr>
+            <tr><td><b>«Классический»</b></td><td class="rate">до 13,35%</td><td class="n">от 50 000 ₽</td><td>от 1 до 36 месяцев</td><td>проценты в конце срока</td></tr>
+            <tr><td><b>«Универсальный+»</b></td><td class="rate">до 11,50%</td><td class="n">от 50 000 ₽</td><td>367 или 730 дней</td><td>пополнение и частичное снятие</td></tr>
+            <tr><td><b>«Накопительный»</b></td><td class="rate">до 11,50%</td><td class="n">от 50 000 ₽</td><td>181 или 367 дней</td><td>пополнение</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="split" style="margin-top:34px">
+        <div>
+          <h3>Документы</h3>
+          <div class="linklist" style="margin-top:12px; grid-template-columns:1fr">
+            <a href="#deposits">Тарифы для физических лиц</a>
+            <a href="#deposits">Условия размещения вкладов физических лиц</a>
+            <a href="#deposits">Правила размещения вкладов</a>
+            <a href="#deposits">Информация о процентных ставках по договорам вклада</a>
+            <a href="#deposits">Информация о минимальной гарантированной ставке</a>
+          </div>
+        </div>
+        <form class="lead-form" data-demo>
+          <h3>Заявка на консультацию</h3>
+          <input type="text" placeholder="Имя" required>
+          <input type="tel" placeholder="Телефон" required>
+          <select><option>Санкт-Петербург</option><option>Москва</option><option>Уфа</option><option>Новосибирск</option><option>Горно-Алтайск</option></select>
+          <button class="btn btn-primary" type="submit">Отправить</button>
+          <p style="font-size:.78rem; color:var(--ink-3)">Отправляя форму, вы соглашаетесь с политикой обработки персональных данных.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= BUSINESS ================= -->
+<main id="business" class="page">
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">Юридическим лицам и ИП</p>
+      <h1 style="margin-top:12px">Банк для бизнеса</h1>
+      <p class="lead" style="margin-top:16px; color:var(--ink-2); max-width:62ch">Индивидуальный подход вместо тарифной матрицы: банк небольшой, решения по сделке принимаются быстро, кредитный комитет знает клиента лично.</p>
+      <div class="cards" style="margin-top:32px">
+        <div class="card"><span class="tag alt">Счёт</span><h3>Открытие и обслуживание счёта</h3><ul><li>счета в рублях РФ</li><li>заверение документов для открытия счёта</li><li>удостоверение подписей в карточке образцов</li><li>подключение «Интернет-банка»</li></ul></div>
+        <div class="card"><span class="tag alt">Расчёты</span><h3>Расчётно-кассовое обслуживание</h3><ul><li>платежи в рублях, в том числе срочные</li><li>кассовые операции, инкассация по договору</li><li>выписки и справки в электронном виде</li></ul></div>
+        <div class="card"><span class="tag">Финансирование</span><h3>Кредитование и гарантии</h3><ul><li>конкурентные процентные ставки</li><li>оперативное рассмотрение заявки</li><li>гибкое структурирование сделки</li><li>гарантии по 44-ФЗ и 223-ФЗ</li></ul></div>
+        <div class="card"><span class="tag alt">ВЭД</span><h3>Валютный контроль</h3><ul><li>постановка контрактов на учёт</li><li>конверсионные операции</li><li>консультации по валютному законодательству</li></ul></div>
+        <div class="card"><span class="tag">Размещение</span><h3>Депозиты юридических лиц</h3><ul><li>размещение свободных остатков</li><li>сроки и ставки — по соглашению</li><li>неснижаемый остаток по счёту</li></ul></div>
+        <div class="card"><span class="tag alt">Каналы</span><h3>Интернет-банк</h3><ul><li>платежи и выписки онлайн</li><li>обмен документами с банком</li><li>настройка рабочего места и ЭЦП</li></ul></div>
+      </div>
+      <div class="split" style="margin-top:34px">
+        <div>
+          <h3>Как открыть счёт</h3>
+          <div class="tablewrap" style="margin-top:12px; border-radius:var(--radius-sm)">
+            <table style="min-width:0">
+              <tbody>
+                <tr><td class="mono" style="width:44px; color:var(--ink-3)">01</td><td>Оставить заявку или прийти в дополнительный офис</td></tr>
+                <tr><td class="mono" style="color:var(--ink-3)">02</td><td>Передать документы — заверим на месте, ехать к нотариусу не нужно</td></tr>
+                <tr><td class="mono" style="color:var(--ink-3)">03</td><td>Подписать договор и получить реквизиты</td></tr>
+                <tr><td class="mono" style="color:var(--ink-3)">04</td><td>Настроить «Интернет-банк» и начать платежи</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Порядок — типовой для банка; точный перечень документов уточняйте в офисе.</p>
+        </div>
+        <form class="lead-form" data-demo>
+          <h3>Заявка на открытие счёта</h3>
+          <input type="text" placeholder="Компания или ИП" required>
+          <input type="text" placeholder="Контактное лицо" required>
+          <input type="tel" placeholder="Телефон" required>
+          <button class="btn btn-primary" type="submit">Оставить заявку</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= ABOUT ================= -->
+<main id="about" class="page">
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">О банке</p>
+      <h1 style="margin-top:12px">Банк «Ноосфера»</h1>
+      <p class="lead" style="margin-top:16px; color:var(--ink-2); max-width:64ch">Акционерный коммерческий банк «НООСФЕРА» (акционерное общество) работает с 17 января 1994 года. Универсальная лицензия Банка России № 2650. Головной офис — Московская область, г.о. Щёлково; дополнительные офисы — в Санкт-Петербурге, Москве, Уфе, Новосибирске и Горно-Алтайске.</p>
+      <div class="cards" style="margin-top:30px">
+        <div class="card"><h3>Человечность</h3><p style="color:var(--ink-2); font-size:.93rem">Честные и понятные отношения между клиентом и банком — без мелкого шрифта.</p></div>
+        <div class="card"><h3>Компетентность</h3><p style="color:var(--ink-2); font-size:.93rem">Сотрудники, которые ведут сделку от заявки до расчётов и отвечают за результат.</p></div>
+        <div class="card"><h3>Прозрачность</h3><p style="color:var(--ink-2); font-size:.93rem">Доступные тарифы и ежеквартальное раскрытие отчётности в полном объёме.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap">
+      <div class="sec-head"><div>
+        <p class="eyebrow">Отчётность</p>
+        <h2 style="margin-top:8px">Финансовые показатели</h2>
+        <p>Публикуемые формы на 1 июля 2026 года, тыс. ₽.</p>
+      </div></div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Показатель</th><th style="text-align:right">01.07.2026</th><th style="text-align:right">01.01.2026</th><th style="text-align:right">Изменение</th></tr></thead>
+          <tbody>
+            <tr><td>Всего активов</td><td class="n">9 453 022</td><td class="n">8 296 032</td><td class="n" style="color:var(--good)">+13,9%</td></tr>
+            <tr><td>Чистая ссудная задолженность</td><td class="n">7 578 299</td><td class="n">6 591 770</td><td class="n" style="color:var(--good)">+15,0%</td></tr>
+            <tr><td>Средства клиентов</td><td class="n">7 658 303</td><td class="n">6 585 965</td><td class="n" style="color:var(--good)">+16,3%</td></tr>
+            <tr><td>— вклады физических лиц и ИП</td><td class="n">1 694 631</td><td class="n">2 189 394</td><td class="n" style="color:var(--bad)">−22,6%</td></tr>
+            <tr><td>Всего обязательств</td><td class="n">7 853 950</td><td class="n">6 790 954</td><td class="n">+15,7%</td></tr>
+            <tr><td>Источники собственных средств</td><td class="n">1 599 072</td><td class="n">1 505 078</td><td class="n" style="color:var(--good)">+6,2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tablewrap" style="margin-top:18px">
+        <table>
+          <thead><tr><th>Отчёт о финансовых результатах</th><th style="text-align:right">1 п/г 2026</th><th style="text-align:right">1 п/г 2025</th></tr></thead>
+          <tbody>
+            <tr><td>Чистые процентные доходы</td><td class="n">486 972</td><td class="n">315 820</td></tr>
+            <tr><td>Комиссионные доходы</td><td class="n">312 149</td><td class="n">105 072</td></tr>
+            <tr><td>Чистые доходы</td><td class="n">694 123</td><td class="n">363 201</td></tr>
+            <tr><td>Операционные расходы</td><td class="n">583 161</td><td class="n">272 227</td></tr>
+            <tr><td><b>Прибыль за период</b></td><td class="n"><b>93 994</b></td><td class="n">72 626</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Данные публикуемых форм 0409806, 0409807 и 0409813 на 01.07.2026.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Раскрытие информации</h2>
+      <div class="linklist" style="margin-top:18px">
+        <a href="#about">Лицензии</a>
+        <a href="#about">Отчёты и финансовые показатели</a>
+        <a href="#about">Аффилированные лица</a>
+        <a href="#about">Лица, под контролем которых находится банк</a>
+        <a href="#about">Квалификация и опыт руководителей</a>
+        <a href="#about">Информация ПОД/ФТ и FATCA</a>
+        <a href="#about">Меры безопасности</a>
+        <a href="#about">Система страхования вкладов</a>
+        <a href="#about">Процентные ставки по вкладам</a>
+        <a href="#about">Политика обработки персональных данных</a>
+        <a href="#about">Политика информационной безопасности</a>
+        <a href="#about">Обособленные подразделения банка</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= OFFICES ================= -->
+<main id="offices" class="page">
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">Контакты</p>
+      <h1 style="margin-top:12px">Шесть офисов, четыре часовых пояса</h1>
+      <p class="lead" style="margin-top:16px; color:var(--ink-2); max-width:60ch">Контакт-центр 8 (800) 533-36-03 — звонок по России бесплатный. Общая почта: info@noosferabank.ru</p>
+      <div class="meridian" style="margin-top:28px"><div class="mer-inner">
+        <p class="eyebrow">Восточная долгота</p>
+        <div class="mer-line" id="merLine2"></div>
+        <div class="mer-scale"><span>30° в.д.</span><span>45°</span><span>60°</span><span>75°</span><span>86° в.д.</span></div>
+      </div></div>
+      <div class="offices" id="officeCards"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <h4>Банк</h4>
+      <a href="#about">О банке</a><a href="#about">Раскрытие информации</a><a href="#offices">Реквизиты</a><a href="#offices">Контакты</a>
+    </div>
+    <div>
+      <h4>Частным клиентам</h4>
+      <a href="#deposits">Вклады</a><a href="#deposits">Платежи и переводы</a><a href="#deposits">Сделки с недвижимостью</a><a href="#deposits">Кредитование</a>
+    </div>
+    <div>
+      <h4>Бизнесу</h4>
+      <a href="#business">Расчётный счёт</a><a href="#business">Кредиты и гарантии</a><a href="#business">Валютный контроль</a><a href="#business">Интернет-банк</a>
+    </div>
+    <div>
+      <h4>Связь</h4>
+      <a href="#offices">8 (800) 533-36-03</a><a href="#offices">info@noosferabank.ru</a><a href="#offices">Обратная связь</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>АКБ «НООСФЕРА» (АО) · Универсальная лицензия Банка России № 2650 · Участник системы страхования вкладов № 849</span>
+    <span>Дизайн-концепт, 2026</span>
+  </div>
+</div></footer>
+
+<script>
+/* ---------- routing ---------- */
+var PAGES=['home','deposits','business','about','offices'];
+function route(){
+  var id=(location.hash||'#home').slice(1);
+  if(PAGES.indexOf(id)<0) id='home';
+  PAGES.forEach(function(p){ document.getElementById(p).classList.toggle('on', p===id); });
+  document.querySelectorAll('nav.main a').forEach(function(a){ a.classList.toggle('active', a.dataset.nav===id); });
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- deposit calculator ---------- */
+var PRODUCTS=[
+  {name:'«Сибирский процент»', rate:13.65, terms:[{d:91,l:'91 день'},{d:181,l:'181 день'}]},
+  {name:'«Сфера комфорта»',    rate:13.5,  terms:[{d:181,l:'6 месяцев'},{d:365,l:'12 месяцев'},{d:1095,l:'36 месяцев'}]},
+  {name:'«Классический»',      rate:13.35, terms:[{d:31,l:'1 месяц'},{d:181,l:'6 месяцев'},{d:365,l:'12 месяцев'},{d:1095,l:'36 месяцев'}]},
+  {name:'«Универсальный+»',    rate:11.5,  terms:[{d:367,l:'367 дней'},{d:730,l:'730 дней'}]},
+  {name:'«Накопительный»',     rate:11.5,  terms:[{d:181,l:'181 день'},{d:367,l:'367 дней'}]}
+];
+var sel=0, selTerm=0;
+var fmt=function(n){ return Math.round(n).toLocaleString('ru-RU'); };
+
+function renderChips(){
+  var pc=document.getElementById('prodChips'); pc.innerHTML='';
+  PRODUCTS.forEach(function(p,i){
+    var b=document.createElement('button');
+    b.type='button'; b.className='chip'; b.textContent=p.name; b.setAttribute('aria-pressed', i===sel);
+    b.onclick=function(){ sel=i; selTerm=0; renderChips(); calc(); };
+    pc.appendChild(b);
+  });
+  var tc=document.getElementById('termChips'); tc.innerHTML='';
+  PRODUCTS[sel].terms.forEach(function(t,i){
+    var b=document.createElement('button');
+    b.type='button'; b.className='chip'; b.textContent=t.l; b.setAttribute('aria-pressed', i===selTerm);
+    b.onclick=function(){ selTerm=i; renderChips(); calc(); };
+    tc.appendChild(b);
+  });
+}
+function calc(){
+  var p=PRODUCTS[sel], t=p.terms[selTerm];
+  var sum=+document.getElementById('amount').value;
+  var income=sum*(p.rate/100)*(t.d/365);
+  document.getElementById('amountOut').textContent=fmt(sum);
+  document.getElementById('income').textContent=fmt(income)+' ₽';
+  document.getElementById('rOut').textContent=p.rate.toString().replace('.',',')+'% годовых';
+  document.getElementById('tOut').textContent=t.l+' ('+t.d+' дн.)';
+  document.getElementById('totalOut').textContent=fmt(sum+income)+' ₽';
+  var ins=document.getElementById('insure');
+  if(sum+income>1400000){
+    ins.className='insure over';
+    ins.innerHTML='<span>⚠</span><span>Сумма с процентами превышает страховое покрытие АСВ — 1 400 000 ₽. Излишек можно разместить в другом банке или на срок с выплатой процентов частями.</span>';
+  } else {
+    ins.className='insure';
+    ins.innerHTML='<span>✓</span><span>Вклад полностью в пределах страхового покрытия АСВ — 1 400 000 ₽.</span>';
+  }
+}
+document.getElementById('amount').addEventListener('input', calc);
+
+/* ---------- normative gauges ---------- */
+var GAUGES=[
+  {k:'Н1.0', name:'Достаточность капитала', v:22.769, lim:8,  type:'min', scale:35},
+  {k:'Н2',   name:'Мгновенная ликвидность', v:126.629, lim:15, type:'min', scale:140},
+  {k:'Н3',   name:'Текущая ликвидность',    v:129.046, lim:50, type:'min', scale:140},
+  {k:'Н4',   name:'Долгосрочная ликвидность', v:58.035, lim:120, type:'max', scale:140}
+];
+document.getElementById('gauges').innerHTML=GAUGES.map(function(g){
+  var pct=Math.min(100, g.v/g.scale*100);
+  var limPct=Math.min(100, g.lim/g.scale*100);
+  var ok=g.type==='min' ? g.v>=g.lim : g.v<=g.lim;
+  return '<div class="gauge">'+
+    '<div class="top"><span>'+g.k+' · '+g.name+'</span><b>'+g.v.toFixed(1).replace('.',',')+'%</b></div>'+
+    '<div class="track"><i style="width:'+pct+'%; background:'+(ok?'var(--good)':'var(--bad)')+'"></i>'+
+    '<span style="position:absolute; left:'+limPct+'%; top:-3px; bottom:-3px; width:2px; background:var(--ink-3)"></span></div>'+
+    '<small>'+(g.type==='min'?'минимум ':'максимум ')+g.lim+'% · норматив '+(ok?'соблюдён':'нарушен')+'</small>'+
+  '</div>';
+}).join('');
+
+/* ---------- offices ---------- */
+var OFFICES=[
+  {city:'Санкт-Петербург', lon:30.3, tz:'MSK',   addr:'ул. Ленсовета, д. 22 литера А, пом. 33-Н', zip:'196135', hours:'пн–пт 10:00–18:30', phone:null},
+  {city:'Москва',          lon:37.6, tz:'MSK',   addr:'Площадь Победы, д. 2, корп. 2', zip:'121170', hours:'пн–пт 10:00–19:00, касса с 10:30', phone:'+7 (495) 647-66-33'},
+  {city:'Щёлково',         lon:38.0, tz:'MSK',   addr:'ул. Талсинская, д. 59 стр. 3а', zip:'141109', hours:'пн–пт 10:00–19:00', phone:null, head:true},
+  {city:'Уфа',             lon:56.0, tz:'MSK+2', addr:'ул. 50-летия Октября, д. 6, корп. 8', zip:'450005', hours:'пн–пт 10:00–18:30', phone:null},
+  {city:'Новосибирск',     lon:82.9, tz:'MSK+4', addr:'ул. Ядринцевская, д. 16а', zip:'630099', hours:'пн–пт 10:00–18:00', phone:'+7 (383) 222-05-04'},
+  {city:'Горно-Алтайск',   lon:86.0, tz:'MSK+4', addr:'пр-т Коммунистический, 26', zip:'649000', hours:'пн–пт 09:00–17:30', phone:'+7 (38822) 5-11-77'}
+];
+function drawMeridian(el){
+  if(!el) return;
+  el.innerHTML=OFFICES.map(function(o,i){
+    var x=(o.lon-28)/(88-28)*100;
+    var up=i%2===1;
+    return '<div class="pin '+(up?'up':'down')+'" style="left:'+x+'%">'+
+      '<span class="dot'+(o.head?' head':'')+'"></span>'+
+      '<span class="city">'+o.city+'</span>'+
+      '<span class="tz">'+o.tz+'</span>'+
+    '</div>';
+  }).join('');
+}
+drawMeridian(document.getElementById('merLine'));
+drawMeridian(document.getElementById('merLine2'));
+
+document.getElementById('officeCards').innerHTML=OFFICES.map(function(o){
+  return '<div class="office">'+
+    '<span class="eyebrow">'+(o.head?'Головной офис':'Дополнительный офис')+'</span>'+
+    '<span class="city">'+o.city+'</span>'+
+    '<span class="addr">'+o.zip+', '+o.addr+'</span>'+
+    (o.head?'<span class="meta" style="color:var(--warn)">обслуживание клиентов не производится</span>':'')+
+    '<span class="meta">'+o.hours+' · '+o.tz+'</span>'+
+    (o.phone?'<a href="tel:'+o.phone.replace(/[^+\d]/g,'')+'">'+o.phone+'</a>':'<a href="tel:88005333603">8 (800) 533-36-03</a>')+
+  '</div>';
+}).join('');
+
+/* ---------- demo forms & login ---------- */
+document.querySelectorAll('form[data-demo]').forEach(function(f){
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var old=f.querySelector('.ok'); if(old) old.remove();
+    var p=document.createElement('p'); p.className='ok';
+    p.textContent='Это дизайн-концепт — форма ничего не отправляет.';
+    f.appendChild(p);
+  });
+});
+document.getElementById('ibBtn').addEventListener('click', function(){
+  var b=this; var t=b.textContent;
+  b.textContent='Демо — входа нет';
+  setTimeout(function(){ b.textContent=t; }, 1800);
+});
+
+/* ---------- hero sphere ---------- */
+(function(){
+  var c=document.getElementById('sphere'), ctx=c.getContext('2d');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rot=0.6, dpr=Math.min(window.devicePixelRatio||1, 2);
+  function resize(){
+    var r=c.getBoundingClientRect();
+    c.width=r.width*dpr; c.height=r.height*dpr;
+  }
+  function color(){
+    return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#363584';
+  }
+  function draw(){
+    var w=c.width, h=c.height;
+    ctx.clearRect(0,0,w,h);
+    var R=Math.min(h*0.92, w*0.42);
+    var cx=w-R*0.55, cy=h*0.52;
+    ctx.save();
+    ctx.strokeStyle=color(); ctx.lineWidth=1*dpr; ctx.globalAlpha=0.20;
+    // parallels
+    for(var i=-4;i<=4;i++){
+      var phi=i*Math.PI/10, ry=R*Math.sin(phi), rr=R*Math.cos(phi);
+      ctx.beginPath(); ctx.ellipse(cx, cy+ry, rr, rr*0.26, 0, 0, Math.PI*2); ctx.stroke();
+    }
+    // meridians
+    for(var m=0;m<8;m++){
+      var a=rot+m*Math.PI/8;
+      var rx=Math.abs(R*Math.cos(a));
+      ctx.globalAlpha=0.10+0.14*Math.abs(Math.cos(a));
+      ctx.beginPath(); ctx.ellipse(cx, cy, rx, R, 0, 0, Math.PI*2); ctx.stroke();
+    }
+    ctx.globalAlpha=0.30;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.stroke();
+    ctx.restore();
+  }
+  function loop(){ rot+=0.0016; draw(); requestAnimationFrame(loop); }
+  window.addEventListener('resize', function(){ resize(); draw(); });
+  resize(); draw();
+  if(!reduce) loop();
+})();
+
+renderChips(); calc(); route();
+</script>
+</body>
+</html>
